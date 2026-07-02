@@ -11,20 +11,34 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="社外CFO・M&A・税務会計を一人で担う公認会計士・税理士。経営の数字の悩みを、専門用語なしでフラットに解決します。初回無料相談受付中。" />
-    <title>税務会計フラットパートナーズ｜経営の数字の悩みを解決する社外CFO</title>
+    <meta name="description" content="M&A投資先に取締役として7年常駐し会社の売却（出口）まで完遂した公認会計士・税理士が、年商数千万円〜30億円の、成長を目指す経営者の社外CFOとして伴走。初回60分の壁打ち相談は無料。" />
+    <title>社外CFO・税務顧問｜M&A常駐経験の公認会計士 渡部興二｜税務会計フラットパートナーズ（東京・神楽坂）</title>
+
+    <!-- OGP（og:image は後日差し替え前提のプレースホルダ。【要設定】本番URL/画像に差し替え） -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="社外CFO・税務顧問｜M&A常駐経験の公認会計士 渡部興二｜税務会計フラットパートナーズ" />
+    <meta property="og:description" content="M&A投資先に取締役として7年常駐し会社の売却（出口）まで完遂した公認会計士・税理士が、年商数千万円〜30億円の、成長を目指す経営者の社外CFOとして伴走。初回60分の壁打ち相談は無料。" />
+    <meta property="og:url" content="https://flatpartners.net/" />
+    <meta property="og:image" content="https://flatpartners.net/ogp-placeholder.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>
+
+    <!--
+      Netlify Forms 検出用の静的フォーム定義。
+      React(SPA)はビルド後のHTMLにフォームが存在しないとNetlifyに検出されないため、
+      ここに hidden の静的フォームを置き、React側からは form-name=contact を含めてPOSTする。
+      ここの name 属性は Contact.tsx が送信するフィールド名と完全に一致させること。
+    -->
     <form name="contact" netlify netlify-honeypot="bot-field" hidden>
-      <input type="text" name="company" />
       <input type="text" name="name" />
-      <input type="email" name="email" />
       <input type="tel" name="phone" />
-      <select name="category"></select>
+      <input type="email" name="email" />
+      <input type="text" name="category" />
       <textarea name="message"></textarea>
     </form>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

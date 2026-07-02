@@ -7,6 +7,7 @@ export default function LineFloatingButton() {
       href="https://line.me/R/ti/p/@602drfaq"
       target="_blank"
       rel="noopener noreferrer"
+      data-ga-event="line_click"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ 

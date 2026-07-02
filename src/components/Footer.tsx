@@ -28,7 +28,7 @@ export default function Footer({ onOpenPrivacy, onOpenDisclaimer }: FooterProps)
               <p>〒162-0825 東京都新宿区神楽坂2-17 中央ビル7F</p>
               <div className="mt-4 mb-2">
                 <p className="text-xs text-slate-500 mb-1">【初回無料】経営・財務の壁打ち相談専用ダイヤル</p>
-                <a href="tel:05017201202" className="text-xl font-bold text-white hover:text-orange-400 transition-colors inline-flex items-center">
+                <a href="tel:05017201202" data-ga-event="tel_click" className="text-xl font-bold text-white hover:text-accent transition-colors inline-flex items-center">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                   050-1720-1202
                 </a>
@@ -42,10 +42,13 @@ export default function Footer({ onOpenPrivacy, onOpenDisclaimer }: FooterProps)
             <h4 className="text-white font-bold mb-4">リンク</h4>
             <ul className="space-y-2 text-sm">
               <li><a href="#home" className="hover:text-white transition-colors">ホーム</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">事業内容</a></li>
-              <li><a href="#mvv" className="hover:text-white transition-colors">MVV</a></li>
+              <li><a href="#services" className="hover:text-white transition-colors">社外CFOサービス</a></li>
+              <li><a href="#story" className="hover:text-white transition-colors">実績</a></li>
+              <li><a href="#pricing" className="hover:text-white transition-colors">料金の目安</a></li>
               <li><a href="#knowledge" className="hover:text-white transition-colors">分野別豆知識</a></li>
               <li><a href="#about" className="hover:text-white transition-colors">代表プロフィール</a></li>
+              <li><a href="#finance" className="hover:text-white transition-colors">金融機関の方へ</a></li>
+              <li><a href="#investor-dd" className="hover:text-white transition-colors">DD・企業価値評価（投資家向け）</a></li>
             </ul>
           </div>
           

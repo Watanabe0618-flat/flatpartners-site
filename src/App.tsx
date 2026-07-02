@@ -1,46 +1,76 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import AchievementSummary from './components/AchievementSummary';
+import Concerns from './components/Concerns';
+import Story from './components/Story';
 import Services from './components/Services';
+import Pricing from './components/Pricing';
 import Knowledge from './components/Knowledge';
+import FinancialInstitutions from './components/FinancialInstitutions';
+import InvestorDD from './components/InvestorDD';
+import MVV from './components/MVV';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import FloatingCTA from './components/FloatingCTA';
 import LineFloatingButton from './components/LineFloatingButton';
 import LegalModal from './components/LegalModal';
-import MVV from './components/MVV';
 import { ChevronUp } from 'lucide-react';
 
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [activeModal, setActiveModal] = useState<'privacy' | 'disclaimer' | null>(null);
+  const [presetCategory, setPresetCategory] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400);
-    };
-
+    const handleScroll = () => setShowScrollTop(window.scrollY > 400);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  // GA4計測：data-ga-event 属性を持つ要素のクリックを dataLayer / gtag へ送信
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const el = target?.closest('[data-ga-event]');
+      if (!el) return;
+      const eventName = el.getAttribute('data-ga-event');
+      if (!eventName) return;
+      const label = el.getAttribute('data-ga-label') || undefined;
+      const w = window as any;
+      if (typeof w.gtag === 'function') {
+        w.gtag('event', eventName, label ? { event_label: label } : undefined);
+      } else if (Array.isArray(w.dataLayer)) {
+        w.dataLayer.push({ event: eventName, ...(label ? { event_label: label } : {}) });
+      }
+    };
+    document.addEventListener('click', handler);
+    return () => document.removeEventListener('click', handler);
+  }, []);
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const handleFinanceInquire = () => {
+    setPresetCategory('金融機関連携');
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleInvestorInquire = () => {
+    setPresetCategory('M&A（買収・経営統合・売却）');
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const privacyContent = (
     <div className="space-y-4">
       <h4 className="font-bold text-lg mb-2">1. 個人情報の取得</h4>
       <p>当事務所は、適法かつ公正な手段によって、個人情報を取得いたします。</p>
-      
+
       <h4 className="font-bold text-lg mb-2 mt-6">2. 個人情報の利用</h4>
       <p>当事務所は、個人情報を、取得の際に示した利用目的の範囲内で、業務の遂行上必要な限りにおいて利用します。</p>
-      
+
       <h4 className="font-bold text-lg mb-2 mt-6">3. 個人情報の第三者提供</h4>
       <p>当事務所は、法令に定める場合を除き、個人情報を、事前に本人の同意を得ることなく、第三者に提供しません。</p>
-      
+
       <h4 className="font-bold text-lg mb-2 mt-6">4. 個人情報の管理</h4>
       <p>当事務所は、個人情報の正確性を保ち、これを安全に管理致します。</p>
     </div>
@@ -56,21 +86,25 @@ function App() {
   );
 
   return (
-    // スマホ用固定CTAバーの高さ分（約72px）の余白を最下部に設ける
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 pb-[72px] md:pb-0">
+    // スマホ用固定CTAバーの高さ分の余白を最下部に設ける
+    <div className="min-h-screen bg-white font-sans text-slate-900 pb-[64px] md:pb-0">
       <Header />
-      
+
       <main>
         <Hero />
-        <AchievementSummary />
+        <Concerns />
+        <Story />
         <Services />
-        <MVV />
+        <Pricing />
         <Knowledge />
+        <FinancialInstitutions onInquire={handleFinanceInquire} />
+        <InvestorDD onInquire={handleInvestorInquire} />
+        <MVV />
         <About />
-        <Contact />
+        <Contact presetCategory={presetCategory} />
       </main>
 
-      <Footer 
+      <Footer
         onOpenPrivacy={() => setActiveModal('privacy')}
         onOpenDisclaimer={() => setActiveModal('disclaimer')}
       />
@@ -81,9 +115,9 @@ function App() {
       {/* Scroll to top button */}
       <button
         onClick={scrollToTop}
-        className={`fixed right-6 p-3 bg-slate-800 text-white rounded-full shadow-lg transition-all duration-300 hover:bg-slate-700 focus:outline-none z-40 ${
+        className={`fixed right-6 p-3 bg-navy text-white rounded-full shadow-lg transition-all duration-300 hover:bg-navy-dark focus:outline-none z-40 ${
           showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
-        } bottom-[100px] md:bottom-6`}
+        } bottom-[88px] md:bottom-6`}
         aria-label="ページトップへ戻る"
       >
         <ChevronUp className="w-6 h-6" />

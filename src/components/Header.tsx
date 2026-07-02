@@ -2,80 +2,93 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
+const NAV_LINKS = [
+  { name: 'ホーム', href: '#home' },
+  { name: '社外CFOサービス', href: '#services' },
+  { name: '実績', href: '#story' },
+  { name: '料金の目安', href: '#pricing' },
+  { name: '分野別豆知識', href: '#knowledge' },
+  { name: '代表プロフィール', href: '#about' },
+  { name: '金融機関の方へ', href: '#finance' },
+];
+
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'ホーム', href: '#home' },
-    { name: '事業内容', href: '#services' },
-    { name: 'MVV', href: '#mvv' },
-    { name: '分野別豆知識', href: '#knowledge' },
-    { name: '代表プロフィール', href: '#about' },
-  ];
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-slate-100 ${
-        isScrolled ? 'bg-white shadow-md py-3' : 'bg-white py-5'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-slate-100 bg-white ${
+        isScrolled ? 'shadow-md py-2.5' : 'py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center">
-            <a href="#" className="flex items-center gap-3 group">
-              <BrandLogo theme="dark" className="w-10 h-10 group-hover:scale-105 transition-transform" />
-              <div className="flex flex-col">
-                <span className="text-xl font-bold text-blue-900 tracking-tight leading-none mb-1 font-serif">税務会計フラットパートナーズ</span>
-                <span className="hidden md:block text-[9px] text-teal-600 font-bold tracking-[0.15em] uppercase leading-none">Flat Partners Tax & Accounting</span>
-                <span className="hidden md:block text-[7px] text-slate-500 font-medium tracking-wider mt-0.5">Certified Public Accountant · Tax Advisor</span>
-              </div>
-            </a>
-          </div>
+        <div className="flex justify-between items-center gap-4">
+          {/* ロゴ */}
+          <a href="#home" className="flex items-center gap-2.5 group shrink-0">
+            <BrandLogo theme="dark" className="w-9 h-9 group-hover:scale-105 transition-transform" />
+            <div className="flex flex-col">
+              <span className="text-sm sm:text-base lg:text-lg font-bold text-navy tracking-tight leading-none font-serif">
+                税務会計フラットパートナーズ
+              </span>
+              <span className="hidden lg:block text-[9px] text-teal-600 font-bold tracking-[0.15em] uppercase leading-none mt-1">
+                Flat Partners Tax &amp; Accounting
+              </span>
+            </div>
+          </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
-            {navLinks.map((link) => (
+          {/* デスクトップナビ（lg以上） */}
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-bold text-slate-700 hover:text-blue-700 transition-colors"
+                className="text-sm font-bold text-slate-700 hover:text-navy transition-colors whitespace-nowrap"
               >
                 {link.name}
               </a>
             ))}
-            <div className="flex flex-col items-end border-l border-slate-200 pl-6 lg:pl-8">
-              <div className="text-[10px] text-slate-500 font-bold mb-0.5">【初回無料】経営・財務の壁打ち相談専用ダイヤル</div>
-              <a href="tel:05017201202" className="flex items-center text-blue-700 font-bold text-lg hover:text-orange-500 transition-colors leading-none">
-                <Phone className="w-4 h-4 mr-1" />
-                050-1720-1202
-              </a>
-              <div className="text-[10px] text-slate-500 mt-0.5">受付：平日 10:00〜18:00</div>
-            </div>
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center px-5 py-2.5 border border-transparent text-sm font-bold rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-colors shadow-sm whitespace-nowrap"
-            >
-              無料相談・お問い合わせ
-            </a>
           </nav>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center gap-3">
-            <a href="tel:05017201202" className="flex items-center justify-center w-9 h-9 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors">
-              <Phone className="w-4 h-4" />
+          <div className="hidden lg:flex items-center gap-4 shrink-0">
+            {/* 電話は補助。小さく表示 */}
+            <a
+              href="tel:05017201202"
+              data-ga-event="tel_click"
+              className="flex items-center text-navy font-bold text-sm hover:text-accent transition-colors leading-none"
+            >
+              <Phone className="w-3.5 h-3.5 mr-1" />
+              050-1720-1202
+            </a>
+            {/* 主ボタン：相談の申し込み */}
+            <a
+              href="#contact"
+              data-ga-event="consult_click"
+              className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold rounded-full text-white bg-navy hover:bg-navy-dark transition-colors shadow-sm whitespace-nowrap"
+            >
+              60分無料相談を申し込む
+            </a>
+          </div>
+
+          {/* モバイル（lg未満） */}
+          <div className="lg:hidden flex items-center gap-2">
+            <a
+              href="#contact"
+              data-ga-event="consult_click"
+              className="inline-flex items-center justify-center px-3 py-2 text-xs font-bold rounded-full text-white bg-navy hover:bg-navy-dark transition-colors whitespace-nowrap"
+            >
+              申し込む
             </a>
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-slate-600 hover:text-slate-900 focus:outline-none"
+              className="text-slate-600 hover:text-slate-900 focus:outline-none p-1"
+              aria-label="メニューを開く"
             >
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -83,26 +96,36 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* モバイルナビ */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {navLinks.map((link) => (
+        <div className="lg:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
+          <div className="px-3 pt-2 pb-4 space-y-1">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="block px-3 py-2 rounded-md text-base font-bold text-slate-700 hover:text-blue-700 hover:bg-slate-50"
+                className="block px-3 py-2.5 rounded-md text-base font-bold text-slate-700 hover:text-navy hover:bg-slate-50"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.name}
               </a>
             ))}
             <a
-              href="#contact"
-              className="block w-full text-center mt-4 px-5 py-3 border border-transparent text-base font-bold rounded-md text-white bg-blue-700 hover:bg-blue-800"
+              href="tel:05017201202"
+              data-ga-event="tel_click"
+              className="flex items-center px-3 py-2.5 text-navy font-bold"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              無料相談・お問い合わせ
+              <Phone className="w-4 h-4 mr-2" />
+              050-1720-1202（平日 10:00〜18:00）
+            </a>
+            <a
+              href="#contact"
+              data-ga-event="consult_click"
+              className="block w-full text-center mt-3 px-5 py-3 text-base font-bold rounded-full text-white bg-navy hover:bg-navy-dark"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              60分無料相談を申し込む
             </a>
           </div>
         </div>

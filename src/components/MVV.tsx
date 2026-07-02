@@ -114,7 +114,7 @@ export default function MVV() {
                   <h5 className="text-lg font-bold text-slate-900 leading-tight pt-1">評論家ではなく、現場の当事者であれ</h5>
                 </div>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  投資、PMI、EXITまで、M&Aの最前線で取締役として組織を変革してきた泥臭い経験を活かし、机上の空論ではない、現場で確実に機能する仕組みと資金調達を支援します。
+                  会社の買収、買収後の経営統合、会社の売却（出口）まで、M&Aの最前線で取締役として組織を変革してきた泥臭い経験を活かし、机上の空論ではない、現場で確実に機能する仕組みと資金調達を支援します。
                 </p>
               </div>
 
