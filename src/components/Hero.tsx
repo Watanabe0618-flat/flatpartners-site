@@ -1,5 +1,5 @@
 import React from 'react';
-import portrait from '../assets/画像1.png';
+import portrait from '../assets/portrait.jpg';
 
 const BADGES = [
   '公認会計士・税理士',
