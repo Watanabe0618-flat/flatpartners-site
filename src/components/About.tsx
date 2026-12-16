@@ -116,14 +116,6 @@ export default function About() {
                   <span className="w-32 flex-shrink-0 font-bold text-navy mb-1 sm:mb-0">2025年</span>
                   <span><span className="font-bold text-slate-900">税理士登録</span></span>
                 </li>
-                <li className="flex flex-col sm:flex-row">
-                  <span className="w-32 flex-shrink-0 font-bold text-navy mb-1 sm:mb-0">2026年4月</span>
-                  <span><span className="font-bold text-slate-900">東京大学 AI経営寄付講座「AI Business Insights 2026」修了</span><br/>松尾豊教授らによる講座で、AIを経営戦略に活かすための基礎知識、研究事例、企業の先行事例を習得</span>
-                </li>
-                <li className="flex flex-col sm:flex-row">
-                  <span className="w-32 flex-shrink-0 font-bold text-navy mb-1 sm:mb-0">2026年12月</span>
-                  <span><span className="font-bold text-slate-900">東京大学大学院 工学系研究科 技術経営戦略学専攻「AXエバンジェリスト講座2026」修了、AXエバンジェリストに認定</span><br/>組織へのAI活用を広める「普及役」を育てる講座で、AI導入（AX：AIトランスフォーメーション）を推進する知識とスキルを習得</span>
-                </li>
                 <li className="flex flex-col sm:flex-row pt-4 border-t border-slate-100">
                   <span className="w-32 flex-shrink-0 font-bold text-navy mb-1 sm:mb-0">現在</span>
                   <span>

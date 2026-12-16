@@ -4,6 +4,7 @@ import BrandLogo from './BrandLogo';
 
 const NAV_LINKS = [
   { name: 'ホーム', href: '#home' },
+  { name: 'お知らせ', href: '#news' },
   { name: '社外CFOサービス', href: '#services' },
   { name: '実績', href: '#story' },
   { name: '料金の目安', href: '#pricing' },
