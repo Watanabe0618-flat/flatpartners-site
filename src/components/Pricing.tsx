@@ -66,7 +66,7 @@ export default function Pricing() {
         </div>
 
         <p className="mt-10 text-center text-sm md:text-base text-slate-700 bg-accent/10 border border-accent/30 rounded-xl py-4 px-6 max-w-2xl mx-auto">
-          初回60分の壁打ち相談は<span className="font-bold text-accent-dark">無料</span>です。相談だけで終わっても構いません。
+          初回30分の壁打ち相談は<span className="font-bold text-accent-dark">無料</span>です。相談だけで終わっても構いません。
         </p>
       </div>
     </section>

@@ -14,7 +14,7 @@ export default function FloatingCTA() {
           className="flex-[2] bg-navy text-white rounded-[10px] flex items-center justify-center gap-1.5 py-3 px-2 shadow-sm font-bold text-[13px]"
         >
           <Send className="w-4 h-4" />
-          60分無料相談を申し込む
+          30分無料相談を申し込む
         </motion.a>
 
         {/* 副ボタン：LINE */}

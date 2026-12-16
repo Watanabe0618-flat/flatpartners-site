@@ -153,7 +153,7 @@ function ResourceCard({ title, description, links }: { title: string; descriptio
             data-ga-event="consult_click"
             className="block text-xs text-slate-500 hover:text-navy transition-colors pt-1"
           >
-            読んだ内容を御社の数字で実践するなら → <span className="font-bold text-navy">60分無料の壁打ち相談</span>
+            読んだ内容を御社の数字で実践するなら → <span className="font-bold text-navy">30分無料の壁打ち相談</span>
           </a>
         </div>
       </div>

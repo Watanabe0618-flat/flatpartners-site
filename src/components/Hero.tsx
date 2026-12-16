@@ -65,7 +65,7 @@ export default function Hero() {
                 data-ga-event="consult_click"
                 className="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white font-bold text-base md:text-lg py-4 px-8 rounded-full shadow-lg shadow-navy/25 transition-colors min-h-[52px]"
               >
-                60分無料の壁打ち相談を申し込む
+                30分無料の壁打ち相談を申し込む
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -84,7 +84,7 @@ export default function Hero() {
             </div>
 
             <p className="mt-4 text-xs text-slate-500 text-center md:text-left">
-              初回60分の壁打ち相談は無料です。相談だけで終わっても構いません。
+              初回30分の壁打ち相談は無料です。相談だけで終わっても構いません。
             </p>
           </div>
         </div>
