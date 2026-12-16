@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import News from './components/News';
 import Concerns from './components/Concerns';
 import Story from './components/Story';
 import Services from './components/Services';
@@ -92,6 +93,7 @@ function App() {
 
       <main>
         <Hero />
+        <News />
         <Concerns />
         <Story />
         <Services />

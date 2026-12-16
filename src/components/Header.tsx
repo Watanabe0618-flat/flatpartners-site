@@ -72,7 +72,7 @@ export default function Header() {
               data-ga-event="consult_click"
               className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold rounded-full text-white bg-navy hover:bg-navy-dark transition-colors shadow-sm whitespace-nowrap"
             >
-              60分無料相談を申し込む
+              30分無料相談を申し込む
             </a>
           </div>
 
@@ -125,7 +125,7 @@ export default function Header() {
               className="block w-full text-center mt-3 px-5 py-3 text-base font-bold rounded-full text-white bg-navy hover:bg-navy-dark"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              60分無料相談を申し込む
+              30分無料相談を申し込む
             </a>
           </div>
         </div>

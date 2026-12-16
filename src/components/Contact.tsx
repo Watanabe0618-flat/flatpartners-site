@@ -66,7 +66,7 @@ export default function Contact({ presetCategory }: ContactProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">
-            まずは60分、無料で壁打ちしませんか？
+            まずは30分、無料で壁打ちしませんか？
           </h2>
           <div className="w-16 h-1 bg-accent mx-auto mb-6" />
           <p className="text-base md:text-lg text-slate-700">
