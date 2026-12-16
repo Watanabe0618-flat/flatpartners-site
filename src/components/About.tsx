@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import portrait from '../assets/画像1.png';
+import portrait from '../assets/portrait.jpg';
 
 export default function About() {
   return (
