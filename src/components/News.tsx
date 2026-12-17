@@ -9,9 +9,18 @@ type NewsItem = {
   tag: string;
   title: string;
   body: string;
+  link?: { href: string; label: string };
 };
 
 const NEWS_ITEMS: NewsItem[] = [
+  {
+    date: '2026.12.17',
+    tag: 'note',
+    title: 'AXエバンジェリスト講座の学びをnoteにまとめました',
+    body:
+      '「AIは「下ごしらえ」、人は「判断」。松尾研のAX講座で学んだ、会社のAI活用」と題して、東京大学のAXエバンジェリスト講座で学んだことをnoteに書きました。',
+    link: { href: 'https://note.com/flatpartners/n/nb3d43d2206c5', label: 'noteで記事を読む' },
+  },
   {
     date: '2026.12.07',
     tag: '資格・認定',
@@ -49,6 +58,18 @@ export default function News() {
               </div>
               <p className="text-base md:text-lg font-bold text-slate-900 leading-snug mb-2">{item.title}</p>
               <p className="text-sm text-slate-700 leading-relaxed">{item.body}</p>
+              {item.link && (
+                <a
+                  href={item.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-ga-event="news_link_click"
+                  data-ga-label={item.link.href}
+                  className="inline-flex items-center mt-3 text-sm font-bold text-navy hover:text-accent hover:underline"
+                >
+                  {item.link.label} →
+                </a>
+              )}
             </li>
           ))}
         </ul>
