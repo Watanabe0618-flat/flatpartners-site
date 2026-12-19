@@ -119,7 +119,8 @@ export default function About() {
                 <li className="flex flex-col sm:flex-row pt-4 border-t border-slate-100">
                   <span className="w-32 flex-shrink-0 font-bold text-navy mb-1 sm:mb-0">現在</span>
                   <span>
-                    <span className="font-bold text-slate-900">BlueWoksグループ（<a href="https://blueworks.co.jp/" target="_blank" rel="noopener noreferrer" className="text-navy hover:underline">https://blueworks.co.jp/</a>）顧問就任</span><br/>
+                    <span className="font-bold text-slate-900"><a href="https://blueworks.co.jp/" target="_blank" rel="noopener noreferrer" className="text-navy underline underline-offset-4 hover:opacity-80">BlueWorksグループ</a> 顧問</span><br/>
+                    <span className="block mb-3">PEファンドや事業会社に向けて、財務・税務DD、バリュエーション、管理会計の支援を担当</span>
                     <span className="font-bold text-slate-900">税務会計フラットパートナーズ 創業</span>
                   </span>
                 </li>
