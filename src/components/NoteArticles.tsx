@@ -2,10 +2,12 @@ import React from 'react';
 
 /* noteの記事紹介。URLには計測用のutmを付けない（HP→noteは外部リンク）。 */
 const ARTICLES = [
+  { tag: 'はじめての方へ', title: 'はじめての方へ。M&Aは、買ってからが本番です。', href: 'https://note.com/flatpartners/n/ncfe9d347219a' },
   { tag: 'M&A・PMIの現場から', title: 'M&Aは成約後が本番。2兆円企業の現場で学んだ、財務専門家の選び方', href: 'https://note.com/flatpartners/n/n5f0d030503fe' },
   { tag: 'M&A・PMIの現場から', title: '突然、税務調査官が10人来た日。年商500億円企業のPMI現場で学んだ「心と会計」の整え方', href: 'https://note.com/flatpartners/n/ndc91bf3a6b78' },
-  { tag: 'M&A・PMIの現場から', title: '会社の価値は、毎日の経営管理で決まる。【第3話:投資〜PMI】', href: 'https://note.com/flatpartners/n/n6877c8417271' },
-  { tag: 'M&A・PMIの現場から', title: '会社の価値は、毎日の経営管理で決まる。【最終話:EXIT〜7年間の結末】', href: 'https://note.com/flatpartners/n/n302c5c017b94' },
+  { tag: 'M&A・PMIの現場から', title: '税理士法人が連結決算を組めなかった。朝4時半の福岡で学んだ、PMI専門家の選び方', href: 'https://note.com/flatpartners/n/n6877c8417271' },
+  { tag: 'M&A・PMIの現場から', title: 'WEBマーケを「一人の営業の個人技」から会社の仕組みへ。広告費を下げ、明治創業の老舗を買うまで', href: 'https://note.com/flatpartners/n/n40844a7584b6' },
+  { tag: 'M&A・PMIの現場から', title: '売却価格は、最後の交渉では決まらなかった。7年間常駐してEXITした会社の「正常な収益力」の作り方', href: 'https://note.com/flatpartners/n/n302c5c017b94' },
   { tag: '講座の学び', title: 'AIは「下ごしらえ」、人は「判断」。松尾研のAX講座で学んだ、会社のAI活用', href: 'https://note.com/flatpartners/n/nb3d43d2206c5' },
 ];
 
