@@ -17,9 +17,18 @@ type Service = {
 
 const SERVICES: Service[] = [
   {
+    id: 'service-dd',
+    title: '買収前の財務・税務デューデリジェンス（DD）',
+    body: '買う前に、相手の会社の数字と税務の中身を調べます。投資する側として数多くの案件を検討し、そのまま投資先に入って統合を進めてきたので、買収後の立ち上げで困る点まで見越して調べます。',
+    givesLabel: 'お渡しするもの',
+    gives: ['財務DDの報告書（正常収益力、運転資本・ネットデット、簿外債務など）', '税務DDの報告書（過年度の申告、潜在的な税務リスク、繰越欠損金など）', '会社の値段の算定（バリュエーション）', '契約条件と、買収後の統合（PMI）につなぐ論点の整理'],
+    price: '個別お見積り',
+    forWhom: '会社を買う予定の社長・経営企画、PEファンド、M&A仲介会社',
+  },
+  {
     id: 'service-1',
     title: 'M&A後の会計の立ち上げ',
-    body: '買収した会社の決算を親会社に取り込み、新しい株主の基準で数字が出る状態を作ります。現場に入り、相手の経理の方と一緒に進めます。',
+    body: '買収した会社の決算を親会社に取り込み、新しい株主の基準で数字が出る状態を作ります。現場に入り、相手の経理の方と一緒に進めます。DDからお引き受けした場合は、調べた内容をそのまま立ち上げに生かせます。',
     givesLabel: 'お渡しするもの',
     gives: ['開始時の貸借対照表（開始BS）', '親会社への報告様式と、毎月の取り込み手順', '税務基準から日本基準・IFRSへの切り替え', '合併・連結の会計処理の整理'],
     price: '個別お見積り',
@@ -63,7 +72,7 @@ export default function Services() {
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">お手伝いできること</h2>
           <div className="w-16 h-1 bg-accent mx-auto mb-6" />
           <p className="text-base md:text-lg text-slate-700 max-w-3xl mx-auto">
-            何を作ってお渡しするかで、ご説明します。作ったものは社員の方が自分で回せるようにして、手を離します。
+            買う前の調査（DD）から、買ったあとの立ち上げまで、一続きでお引き受けできます。何を作ってお渡しするかで、ご説明します。
           </p>
         </div>
 
@@ -97,7 +106,7 @@ export default function Services() {
         </div>
 
         <p className="mt-8 text-sm text-slate-600 text-center">
-          税務・会計顧問（月額3万円〜）、買収前の調査（DD）・会社の値段の算定（バリュエーション）も、引き続きお引き受けします。
+          税務・会計顧問（月額3万円〜）も、引き続きお引き受けします。
           <a href="#investor-dd" className="ml-1 font-bold text-navy hover:text-accent-dark">投資家・仲介会社の方はこちら</a>
         </p>
       </div>
