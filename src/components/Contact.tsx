@@ -7,7 +7,8 @@ interface ContactProps {
   presetCategory?: string;
 }
 
-const CATEGORIES = ['社外CFO', '管理体制構築', '税務・会計顧問', 'M&A（買収・経営統合・売却）', '金融機関連携', 'その他'];
+const CATEGORIES = ['買収前の調査（DD）・株価算定', 'M&A後の会計の立ち上げ', '管理会計・KPI・資金繰り', '経理責任者の不在', '社外CFO・経営の相談', '税務・会計顧問', 'M&A（買収・経営統合・売却）', '金融機関連携', 'その他'];
+const SOURCES = ['note', 'X（旧Twitter）', '検索', 'ご紹介', 'その他'];
 
 export default function Contact({ presetCategory }: ContactProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -16,6 +17,7 @@ export default function Contact({ presetCategory }: ContactProps) {
     email: '',
     phone: '',
     category: '',
+    source: '',
     message: '',
   });
 
@@ -45,6 +47,7 @@ export default function Contact({ presetCategory }: ContactProps) {
       body.append('phone', formData.phone);
       body.append('email', formData.email);
       body.append('category', formData.category);
+      body.append('source', formData.source);
       body.append('message', formData.message);
 
       await fetch('/', {
@@ -54,7 +57,7 @@ export default function Contact({ presetCategory }: ContactProps) {
       });
 
       setStatus('success');
-      setFormData({ name: '', email: '', phone: '', category: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', category: '', source: '', message: '' });
     } catch (error) {
       console.error('Submission error:', error);
       setStatus('error');
@@ -219,6 +222,22 @@ export default function Contact({ presetCategory }: ContactProps) {
                       >
                         <option value="" disabled>選択してください</option>
                         {CATEGORIES.map((c) => (
+                          <option key={c} value={c}>{c}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="source" className="block text-sm font-medium text-slate-700 mb-1">
+                        当事務所を何で知りましたか（任意）
+                      </label>
+                      <select
+                        id="source" name="source"
+                        value={formData.source} onChange={handleChange}
+                        className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-navy/40 focus:border-transparent outline-none bg-white text-base"
+                      >
+                        <option value="">選択してください</option>
+                        {SOURCES.map((c) => (
                           <option key={c} value={c}>{c}</option>
                         ))}
                       </select>

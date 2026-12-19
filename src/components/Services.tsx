@@ -1,111 +1,114 @@
 import React from 'react';
-import { LineChart, Building, Briefcase } from 'lucide-react';
 
-const MAIN_LIST = [
-  '決算書（BS/PL/CF）の相関理解と活用支援',
-  '資金繰り表の作成とキャッシュフロー管理',
-  '管理会計体制構築',
-  '予算・事業計画の策定',
-];
-
-type SubService = {
-  icon: React.ElementType;
+/*
+  サービス：「PMI支援」のような言葉ではなく、「何を作ってお渡しするか」で説明する。
+  各サービスの id（service-1〜4）は、悩み別の入口とnote記事からのリンク先。
+*/
+type Service = {
+  id: string;
   title: string;
-  position: string;
   body: string;
-  link?: { href: string; text: string };
+  givesLabel: string;
+  gives: string[];
+  price: string;
+  priceNote?: string;
+  forWhom: string;
 };
 
-const SUB: SubService[] = [
+const SERVICES: Service[] = [
   {
-    icon: Building,
-    title: '税務・会計顧問サービス',
-    position: '社外CFOの土台となる、月次の数字づくり',
-    body: '顧問税理士としての税務申告はもちろん、会計面のご相談も幅広く承ります。月次決算の早期化と数値の可視化で、経営者が「本業の成長」に集中できる基盤を整えます。',
+    id: 'service-dd',
+    title: '買収前の財務・税務デューデリジェンス（DD）',
+    body: '買う前に、相手の会社の数字と税務の中身を調べます。投資する側として買収を検討し、そのまま投資先に入って統合を進めてきたので、買収後の立ち上げで困る点まで見越して調べます。',
+    givesLabel: 'お渡しするもの',
+    gives: ['財務DDの報告書（正常収益力、運転資本・ネットデット、簿外債務など）', '税務DDの報告書（過年度の申告、潜在的な税務リスク、繰越欠損金など）', '会社の値段の算定（バリュエーション）', '契約条件と、買収後の統合（PMI）につなぐ論点の整理'],
+    price: '個別お見積り',
+    forWhom: '会社を買う予定の社長・経営企画、PEファンド、M&A仲介会社',
   },
   {
-    icon: Briefcase,
-    title: 'M&A・財務アドバイザリー',
-    position: '社外CFOの延長にある、出口・成長支援',
-    body: '会社を買収する前の調査（財務・税務の健康診断＝DD）や、企業価値・株式価値の評価（会社の値段の算定＝バリュエーション）のレポート作成、買収後の経営統合（管理体制づくり＝PMI）の実行支援まで、当事者としての経験に基づいてサポートします。',
-    link: { href: '#investor-dd', text: '投資家・仲介会社の方はこちら' },
+    id: 'service-1',
+    title: 'M&A後の会計の立ち上げ',
+    body: '買収した会社の決算を親会社に取り込み、新しい株主の基準で数字が出る状態を作ります。現場に入り、相手の経理の方と一緒に進めます。DDからお引き受けした場合は、調べた内容をそのまま立ち上げに生かせます。',
+    givesLabel: 'お渡しするもの',
+    gives: ['開始時の貸借対照表（開始BS）', '親会社への報告様式と、毎月の取り込み手順', '税務基準から日本基準・IFRSへの切り替え', '合併・連結の会計処理の整理'],
+    price: '個別お見積り',
+    forWhom: '会社を買った側の経理責任者・経営企画、PEファンド、上場企業の子会社',
+  },
+  {
+    id: 'service-2',
+    title: '管理会計・KPI・資金繰りの仕組みづくり',
+    body: '経営に必要な数字を、毎月決まった手順で出し、先の予測まで立てられるようにします。株主や銀行への報告にも対応します。現場の手が足りないときに入り、様式を作って回るまで伴走します。',
+    givesLabel: 'お渡しするもの',
+    gives: ['KPI（重要な指標）の設定と、毎月見る一覧表', '月次報告・予算実績の様式', '業績と資金繰りの予測', 'LBOローンのコベナンツ（財務制限条項）報告書の様式', '経理の方向けの作成手順書'],
+    price: '個別お見積り',
+    forWhom: '買収後の会社、ファンドの投資を受けた会社。M&Aに関係なく、成長中の中堅・中小企業の方も',
+  },
+  {
+    id: 'service-3',
+    title: '社外CFO・経営の相談相手',
+    body: '毎月の数字を一緒に見ながら、投資・借入・組織の判断を壁打ちします。取締役として株主と経営陣の間に入り、調整してきた経験から、株主や金融機関への説明も一緒に考えます。',
+    givesLabel: '毎月やること',
+    gives: ['月次の数字の確認と、打ち手の相談', '投資・借入・設備投資の判断材料づくり', '銀行への説明資料の準備'],
+    price: '月額15万円〜',
+    priceNote: '訪問・オンライン併用',
+    forWhom: '会社を買った社長、承継した社長、数字の相談相手がほしい成長企業の社長',
+  },
+  {
+    id: 'service-4',
+    title: '経理責任者の不在を埋める',
+    body: '株主が変わると、求められる数字の水準やスピードが一気に上がります。その負担から、経理部長や経理責任者が退職・転職されるケースは珍しくありません。私自身、常駐先で経験してきました。そうして数字が止まりそうなときに、つなぎの責任者として入ります。',
+    givesLabel: 'お渡しするもの',
+    gives: ['止まっている月次・決算の立て直し', '業務の棚卸しと、引き継ぎ書', '後任の方の採用・立ち上がりの支援'],
+    price: '個別お見積り',
+    forWhom: '買収後の会社の社長、親会社・投資ファンドの担当者',
   },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="py-20 md:py-24 bg-slate-50">
+    <section id="services" className="py-20 md:py-24 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">サービス</h2>
-          <div className="w-16 h-1 bg-accent mx-auto" />
+          <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">お手伝いできること</h2>
+          <div className="w-16 h-1 bg-accent mx-auto mb-6" />
+          <p className="text-base md:text-lg text-slate-700 max-w-3xl mx-auto">
+            買う前の調査（DD）から、買ったあとの立ち上げまで、一続きでお引き受けできます。何を作ってお渡しするかで、ご説明します。
+          </p>
         </div>
 
-        {/* メイン（大きく1枚）：社外CFO */}
-        <div className="bg-white rounded-2xl shadow-md border border-slate-200 p-8 md:p-10 mb-8">
-          <div className="grid md:grid-cols-2 gap-8 items-start">
-            <div>
-              <span className="inline-block text-xs font-bold text-white bg-navy px-3 py-1 rounded-full mb-4">
-                メインサービス
-              </span>
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 rounded-xl bg-navy/5 flex items-center justify-center shrink-0">
-                  <LineChart className="w-7 h-7 text-navy" />
-                </div>
-                <h3 className="text-xl md:text-2xl font-bold text-navy leading-tight">
-                  社外CFO・経営管理体制の構築
-                </h3>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {SERVICES.map((s, i) => (
+            <article id={s.id} key={s.id} className="scroll-mt-28 rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+              <div className="bg-navy text-white px-6 py-5">
+                <p className="text-xs font-bold text-white/70">サービス {i + 1}</p>
+                <h3 className="text-xl font-bold leading-snug mt-1">{s.title}</h3>
               </div>
-              <p className="text-slate-700 leading-relaxed">
-                「利益は出ているのに現金がない」「月次の数字を経営判断に使えていない」。M&A投資先に常駐し、ゼロから管理会計を立ち上げてきた経験をもとに、御社の社外CFOとして経営管理体制の構築を伴走します。
-              </p>
-              <p className="mt-4 text-navy font-bold leading-relaxed">
-                壁打ち相手にとどまらず、決算書を「意思決定のツール」に変えるところまで、一緒に手を動かします。
-              </p>
-            </div>
-
-            <div className="bg-slate-50 rounded-xl p-6">
-              <p className="text-sm font-bold text-slate-800 mb-4">主な支援内容</p>
-              <ul className="space-y-3">
-                {MAIN_LIST.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
-                    <svg className="w-5 h-5 text-accent shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* サブ（横並び小さめ2枚） */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {SUB.map(({ icon: Icon, title, position, body, link }) => (
-            <div key={title} className="bg-white rounded-2xl shadow-sm border border-slate-200 p-7 flex flex-col">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-11 h-11 rounded-lg bg-navy/5 flex items-center justify-center shrink-0">
-                  <Icon className="w-6 h-6 text-navy" />
+              <div className="p-6 flex flex-col flex-1">
+                <p className="text-sm md:text-base text-slate-700 leading-relaxed">{s.body}</p>
+                <p className="text-sm font-bold text-navy mt-5 mb-2">{s.givesLabel}</p>
+                <ul className="space-y-2">
+                  {s.gives.map((g) => (
+                    <li key={g} className="flex items-start gap-2 bg-slate-50 rounded-lg px-3 py-2 text-sm text-slate-800">
+                      <span className="w-2 h-2 rounded-sm bg-accent shrink-0 mt-1.5" aria-hidden="true" />
+                      <span>{g}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 border border-slate-200 rounded-lg px-4 py-3 text-sm">
+                  <span className="text-slate-500">料金：</span>
+                  <span className="font-bold text-navy">{s.price}</span>
+                  {s.priceNote && <span className="text-slate-500">（{s.priceNote}）</span>}
                 </div>
-                <h3 className="text-lg font-bold text-navy leading-tight">{title}</h3>
+                <p className="mt-4 text-xs md:text-sm text-slate-600">主なご依頼者：{s.forWhom}</p>
               </div>
-              <p className="text-xs font-bold text-accent-dark mb-3">{position}</p>
-              <p className="text-sm text-slate-700 leading-relaxed">{body}</p>
-              {link && (
-                <a
-                  href={link.href}
-                  className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy hover:text-accent-dark transition-colors"
-                >
-                  {link.text}
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </a>
-              )}
-            </div>
+            </article>
           ))}
         </div>
+
+        <p className="mt-8 text-sm text-slate-600 text-center">
+          税務・会計顧問（月額3万円〜）も、引き続きお引き受けします。
+          <a href="#investor-dd" className="ml-1 font-bold text-navy hover:text-accent-dark">投資家・仲介会社の方はこちら</a>
+        </p>
       </div>
     </section>
   );

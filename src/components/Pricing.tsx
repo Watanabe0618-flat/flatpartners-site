@@ -18,9 +18,9 @@ const PLANS = [
     highlight: true,
   },
   {
-    name: 'M&A・財務アドバイザリー',
+    name: '立ち上げ・仕組みづくり・M&A',
     price: '個別お見積り',
-    note: '買収前の調査や会社の値段の算定など',
+    note: '買収前の調査（DD）、M&A後の会計の立ち上げ、管理会計・KPI・資金繰り、経理責任者の代行など',
     highlight: false,
   },
 ];
