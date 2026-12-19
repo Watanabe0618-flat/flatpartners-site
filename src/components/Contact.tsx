@@ -7,7 +7,7 @@ interface ContactProps {
   presetCategory?: string;
 }
 
-const CATEGORIES = ['買収前の調査（DD）・株価算定', 'M&A後の会計の立ち上げ', '管理会計・KPI・資金繰り', '経理責任者の不在', '社外CFO・経営の相談', '税務・会計顧問', 'M&A（買収・経営統合・売却）', '金融機関連携', 'その他'];
+const CATEGORIES = ['買収前の調査（DD）', 'M&A後の会計の立ち上げ', '管理会計・KPI・資金繰り', '経理責任者の不在', '社外CFO・経営の相談', '税務・会計顧問', 'M&A（買収・経営統合・売却）', '金融機関連携', 'その他'];
 const SOURCES = ['note', 'X（旧Twitter）', '検索', 'ご紹介', 'その他'];
 
 export default function Contact({ presetCategory }: ContactProps) {
