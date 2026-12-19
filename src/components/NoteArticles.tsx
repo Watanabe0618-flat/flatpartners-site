@@ -1,0 +1,50 @@
+import React from 'react';
+
+/* noteの記事紹介。URLには計測用のutmを付けない（HP→noteは外部リンク）。 */
+const ARTICLES = [
+  { tag: 'M&A・PMIの現場から', title: 'M&Aは成約後が本番。2兆円企業の現場で学んだ、財務専門家の選び方', href: 'https://note.com/flatpartners/n/n5f0d030503fe' },
+  { tag: 'M&A・PMIの現場から', title: '突然、税務調査官が10人来た日。年商500億円企業のPMI現場で学んだ「心と会計」の整え方', href: 'https://note.com/flatpartners/n/ndc91bf3a6b78' },
+  { tag: 'M&A・PMIの現場から', title: '会社の価値は、毎日の経営管理で決まる。【第3話:投資〜PMI】', href: 'https://note.com/flatpartners/n/n6877c8417271' },
+  { tag: 'M&A・PMIの現場から', title: '会社の価値は、毎日の経営管理で決まる。【最終話:EXIT〜7年間の結末】', href: 'https://note.com/flatpartners/n/n302c5c017b94' },
+  { tag: '講座の学び', title: 'AIは「下ごしらえ」、人は「判断」。松尾研のAX講座で学んだ、会社のAI活用', href: 'https://note.com/flatpartners/n/nb3d43d2206c5' },
+];
+
+export default function NoteArticles() {
+  return (
+    <section id="note" className="py-20 md:py-24 bg-white">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">現場の話は、noteに書いています</h2>
+          <div className="w-16 h-1 bg-accent mx-auto mb-6" />
+          <p className="text-base text-slate-700">投資から統合、売却までの実話です。</p>
+        </div>
+        <div className="space-y-3">
+          {ARTICLES.map((a) => (
+            <a
+              key={a.href}
+              href={a.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ga-event="note_click"
+              data-ga-label={a.title}
+              className="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 hover:border-navy/30 hover:shadow-sm transition"
+            >
+              <div className="flex-1">
+                <p className="text-xs font-bold text-accent-dark">{a.tag}</p>
+                <p className="text-sm md:text-base font-bold text-navy leading-snug mt-0.5">{a.title}</p>
+              </div>
+              <svg className="w-4 h-4 text-navy shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          ))}
+        </div>
+        <div className="text-center mt-6">
+          <a href="https://note.com/flatpartners" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-navy hover:text-accent-dark">
+            noteの記事をすべて見る →
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -3,12 +3,11 @@ import { Menu, X, Phone } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
 const NAV_LINKS = [
-  { name: 'ホーム', href: '#home' },
-  { name: '社外CFOサービス', href: '#services' },
-  { name: '実績', href: '#story' },
-  { name: '料金の目安', href: '#pricing' },
-  { name: '分野別豆知識', href: '#knowledge' },
+  { name: 'ご相談内容', href: '#concerns' },
+  { name: 'サービス', href: '#services' },
+  { name: '実績・事例', href: '#story' },
   { name: '代表プロフィール', href: '#about' },
+  { name: '料金の目安', href: '#pricing' },
   { name: '金融機関の方へ', href: '#finance' },
 ];
 

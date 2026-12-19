@@ -5,6 +5,10 @@ import News from './components/News';
 import Concerns from './components/Concerns';
 import Story from './components/Story';
 import Services from './components/Services';
+import Strengths from './components/Strengths';
+import Cases from './components/Cases';
+import NoteArticles from './components/NoteArticles';
+import Flow from './components/Flow';
 import Pricing from './components/Pricing';
 import Knowledge from './components/Knowledge';
 import FinancialInstitutions from './components/FinancialInstitutions';
@@ -95,15 +99,19 @@ function App() {
         <Hero />
         <News />
         <Concerns />
-        <Story />
         <Services />
-        <Pricing />
+        <Strengths />
+        <Story />
+        <Cases />
+        <About />
+        <MVV />
+        <NoteArticles />
         <Knowledge />
+        <Flow />
+        <Pricing />
+        <Contact presetCategory={presetCategory} />
         <FinancialInstitutions onInquire={handleFinanceInquire} />
         <InvestorDD onInquire={handleInvestorInquire} />
-        <MVV />
-        <About />
-        <Contact presetCategory={presetCategory} />
       </main>
 
       <Footer
