@@ -8,11 +8,18 @@ interface ContactProps {
 }
 
 const CATEGORIES = ['買収前の調査（DD）', 'M&A後の会計の立ち上げ', '管理会計・KPI・資金繰り', '経理責任者の不在', '社外CFO・経営の相談', '税務・会計顧問', 'M&A（買収・経営統合・売却）', '金融機関連携', 'その他'];
+// ご用件：相談と営業を分けて数えるための区分。GA4にはご用件ごとに別のイベント名で送る。
+const PURPOSES = [
+  { value: '無料相談', event: 'inquiry_consult' },
+  { value: '営業・ご提案', event: 'inquiry_sales' },
+  { value: 'その他', event: 'inquiry_other' },
+];
 const SOURCES = ['note', 'X（旧Twitter）', '検索', 'ご紹介', 'その他'];
 
 export default function Contact({ presetCategory }: ContactProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [formData, setFormData] = useState({
+    purpose: '',
     name: '',
     email: '',
     phone: '',
@@ -43,6 +50,7 @@ export default function Contact({ presetCategory }: ContactProps) {
       const body = new URLSearchParams();
       body.append('form-name', 'contact'); // Netlify がフォームを識別するために必須
       body.append('bot-field', ''); // ハニーポット（空で送信）
+      body.append('purpose', formData.purpose);
       body.append('name', formData.name);
       body.append('phone', formData.phone);
       body.append('email', formData.email);
@@ -56,8 +64,18 @@ export default function Contact({ presetCategory }: ContactProps) {
         body: body.toString(),
       });
 
+      // 送信が完了したときだけ、ご用件ごとのイベントをGA4へ送る
+      const ev = PURPOSES.find((p) => p.value === formData.purpose)?.event || 'inquiry_other';
+      const w = window as any;
+      const params = { inquiry_type: formData.purpose || 'その他', inquiry_category: formData.category };
+      if (typeof w.gtag === 'function') {
+        w.gtag('event', ev, params);
+      } else if (Array.isArray(w.dataLayer)) {
+        w.dataLayer.push({ event: ev, ...params });
+      }
+
       setStatus('success');
-      setFormData({ name: '', email: '', phone: '', category: '', source: '', message: '' });
+      setFormData({ purpose: '', name: '', email: '', phone: '', category: '', source: '', message: '' });
     } catch (error) {
       console.error('Submission error:', error);
       setStatus('error');
@@ -173,6 +191,29 @@ export default function Contact({ presetCategory }: ContactProps) {
                     <p className="hidden">
                       <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
                     </p>
+
+                    <fieldset>
+                      <legend className="block text-sm font-medium text-slate-700 mb-2">
+                        ご用件 <span className="text-red-500">*</span>
+                      </legend>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        {PURPOSES.map((p) => (
+                          <label
+                            key={p.value}
+                            className={`flex items-center gap-2 rounded-lg border px-4 py-3 cursor-pointer text-base ${
+                              formData.purpose === p.value ? 'border-navy bg-navy/5 font-bold text-navy' : 'border-slate-300 text-slate-700'
+                            }`}
+                          >
+                            <input
+                              type="radio" name="purpose" value={p.value} required
+                              checked={formData.purpose === p.value} onChange={handleChange}
+                              className="accent-navy"
+                            />
+                            {p.value}
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
