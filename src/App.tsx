@@ -60,6 +60,11 @@ function App() {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleDashboardInquire = () => {
+    setPresetCategory('管理会計・KPI・資金繰り');
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const handleInvestorInquire = () => {
     setPresetCategory('M&A（買収・経営統合・売却）');
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -99,7 +104,7 @@ function App() {
         <Hero />
         <News />
         <Concerns />
-        <Services />
+        <Services onDashboardInquire={handleDashboardInquire} />
         <Strengths />
         <Story />
         <Cases />

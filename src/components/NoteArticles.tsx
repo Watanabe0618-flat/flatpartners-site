@@ -1,8 +1,10 @@
 import React from 'react';
+import { DASHBOARD_NOTE_URL, DASHBOARD_NOTE_TITLE } from '../noteLinks';
 
 /* noteの記事紹介。URLには計測用のutmを付けない（HP→noteは外部リンク）。 */
 const ARTICLES = [
   { tag: 'はじめての方へ', title: 'はじめての方へ。M&Aは、買ってからが本番です。', href: 'https://note.com/flatpartners/n/ncfe9d347219a' },
+  ...(DASHBOARD_NOTE_URL ? [{ tag: '経営の数字とAI', title: DASHBOARD_NOTE_TITLE, href: DASHBOARD_NOTE_URL }] : []),
   { tag: 'M&A・PMIの現場から', title: 'M&Aは成約後が本番。2兆円企業の現場で学んだ、財務専門家の選び方', href: 'https://note.com/flatpartners/n/n5f0d030503fe' },
   { tag: 'M&A・PMIの現場から', title: '突然、税務調査官が10人来た日。年商500億円企業のPMI現場で学んだ「心と会計」の整え方', href: 'https://note.com/flatpartners/n/ndc91bf3a6b78' },
   { tag: 'M&A・PMIの現場から', title: '税理士法人が連結決算を組めなかった。朝4時半の福岡で学んだ、PMI専門家の選び方', href: 'https://note.com/flatpartners/n/n6877c8417271' },
