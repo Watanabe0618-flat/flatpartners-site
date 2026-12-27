@@ -147,7 +147,9 @@ export default function Contact({ presetCategory }: ContactProps) {
                 <MapPin className="w-5 h-5 text-blue-300 shrink-0 mt-0.5" />
                 <div>
                   <p className="text-blue-200 mb-1">所在地</p>
-                  <p className="leading-relaxed">〒162-0825 東京都新宿区神楽坂2-17 中央ビル7F</p>
+                  <p className="leading-relaxed">東京都</p>
+                  <p className="text-blue-200 mt-3 mb-1">面談場所</p>
+                  <p className="leading-relaxed">神楽坂（新宿区）またはオンライン</p>
                 </div>
               </div>
             </div>
