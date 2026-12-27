@@ -101,7 +101,7 @@ export default function Services({ onDashboardInquire }: ServicesProps) {
                   ))}
                 </ul>
                 {s.id === 'service-2' && (
-                  <div className="mt-5 rounded-xl border-2 border-dashed border-accent/50 bg-orange-50/40 p-4">
+                  <div id="dashboard-example" className="scroll-mt-24 mt-5 rounded-xl border-2 border-dashed border-accent/50 bg-orange-50/40 p-4">
                     <p className="text-sm font-bold text-navy mb-3">作れるものの例：社長が見る数字の画面</p>
                     <img
                       src={dashboardExample}

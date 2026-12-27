@@ -33,6 +33,14 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // noteなど外部から「#欄の名前」付きで来たときに、描画後にその欄まで移動する
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 100);
+    return () => window.clearTimeout(t);
+  }, []);
+
   // GA4計測：data-ga-event 属性を持つ要素のクリックを dataLayer / gtag へ送信
   useEffect(() => {
     const handler = (e: MouseEvent) => {
