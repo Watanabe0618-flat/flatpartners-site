@@ -26,7 +26,6 @@ export default function Footer({ onOpenPrivacy, onOpenDisclaimer }: FooterProps)
             </p>
             <div className="mt-6 text-sm text-slate-400 space-y-1">
               <p>所在地：東京都</p>
-              <p>面談場所：神楽坂（新宿区）またはオンライン</p>
               <div className="mt-4 mb-2">
                 <p className="text-xs text-slate-500 mb-1">【初回無料】経営・財務の壁打ち相談専用ダイヤル</p>
                 <a href="tel:05017201202" data-ga-event="tel_click" className="text-xl font-bold text-white hover:text-accent transition-colors inline-flex items-center">
