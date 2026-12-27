@@ -1,4 +1,6 @@
 import React from 'react';
+import dashboardExample from '../assets/dashboard-example.webp';
+import { DASHBOARD_NOTE_URL } from '../noteLinks';
 
 /*
   サービス：「PMI支援」のような言葉ではなく、「何を作ってお渡しするか」で説明する。
@@ -64,7 +66,11 @@ const SERVICES: Service[] = [
   },
 ];
 
-export default function Services() {
+type ServicesProps = {
+  onDashboardInquire?: () => void;
+};
+
+export default function Services({ onDashboardInquire }: ServicesProps) {
   return (
     <section id="services" className="py-20 md:py-24 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -94,6 +100,45 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
+                {s.id === 'service-2' && (
+                  <div id="dashboard-example" className="scroll-mt-24 mt-5 rounded-xl border-2 border-dashed border-accent/50 bg-orange-50/40 p-4">
+                    <p className="text-sm font-bold text-navy mb-3">作れるものの例：社長が見る数字の画面</p>
+                    <img
+                      src={dashboardExample}
+                      alt="経営ダッシュボードの見本。売上、粗利、営業利益、預金残高の推移と、気をつけたい点を1枚にまとめた画面"
+                      width={1400}
+                      height={823}
+                      loading="lazy"
+                      className="w-full h-auto rounded-lg border border-slate-200 bg-white"
+                    />
+                    <p className="mt-3 text-xs md:text-sm text-slate-700 leading-relaxed">
+                      架空の会社の数字で作った見本です。売上から預金までを1枚にまとめ、気をつけたい所も並べています。御社の数字と、見たいことに合わせて作ります。
+                    </p>
+                    <button
+                      type="button"
+                      onClick={onDashboardInquire}
+                      data-ga-event="consult_click"
+                      data-ga-label="dashboard_example"
+                      className="mt-4 w-full bg-navy hover:bg-navy/90 text-white font-bold rounded-full px-5 py-3 text-sm md:text-base transition"
+                    >
+                      この画面を自社の数字で作れるか相談する（30分無料）
+                    </button>
+                    {DASHBOARD_NOTE_URL && (
+                      <p className="mt-3 text-center">
+                        <a
+                          href={DASHBOARD_NOTE_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-ga-event="note_click"
+                          data-ga-label="dashboard_example"
+                          className="text-xs md:text-sm font-bold text-navy underline hover:text-accent-dark"
+                        >
+                          作った手順と、画面の読み方はnoteに書いています
+                        </a>
+                      </p>
+                    )}
+                  </div>
+                )}
                 <div className="mt-5 border border-slate-200 rounded-lg px-4 py-3 text-sm">
                   <span className="text-slate-500">料金：</span>
                   <span className="font-bold text-navy">{s.price}</span>

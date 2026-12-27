@@ -33,6 +33,14 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // noteなど外部から「#欄の名前」付きで来たときに、描画後にその欄まで移動する
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 100);
+    return () => window.clearTimeout(t);
+  }, []);
+
   // GA4計測：data-ga-event 属性を持つ要素のクリックを dataLayer / gtag へ送信
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -57,6 +65,11 @@ function App() {
 
   const handleFinanceInquire = () => {
     setPresetCategory('金融機関連携');
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleDashboardInquire = () => {
+    setPresetCategory('管理会計・KPI・資金繰り');
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -99,7 +112,7 @@ function App() {
         <Hero />
         <News />
         <Concerns />
-        <Services />
+        <Services onDashboardInquire={handleDashboardInquire} />
         <Strengths />
         <Story />
         <Cases />
