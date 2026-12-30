@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import News from './components/News';
 import Concerns from './components/Concerns';
 import Story from './components/Story';
+import MoneyFlow from './components/MoneyFlow';
 import Services from './components/Services';
 import Strengths from './components/Strengths';
 import Cases from './components/Cases';
@@ -112,6 +113,7 @@ function App() {
         <Hero />
         <News />
         <Concerns />
+        <MoneyFlow />
         <Services onDashboardInquire={handleDashboardInquire} />
         <Strengths />
         <Story />
