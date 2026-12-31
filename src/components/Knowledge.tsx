@@ -69,7 +69,7 @@ const STEPS: {
       {
         title: '顧問税理士先生と「社外CFO」の役割分担マップ',
         description:
-          '既存の先生との関係性はそのままに、「守り」と「攻め」の両輪で強力な経営チームを構築します。',
+          '顧問税理士の先生と社外CFOの、役割の分け方をまとめました。',
         links: [{ label: '役割分担マップ', url: '/docs/yakuwari-buntan.pdf' }],
       },
     ],

@@ -21,8 +21,8 @@ export default function Footer({ onOpenPrivacy, onOpenDisclaimer }: FooterProps)
               </div>
             </a>
             <p className="text-sm text-slate-400 max-w-md leading-relaxed">
-              経営の次の一手を、確かな数字と戦略で導く。<br />
-              高度なM&A・財務アドバイザリーから社外CFOまで、企業価値最大化を支援します。
+              買収前の調査から、会計の立ち上げ、社外CFOまで。<br />
+              中堅・中小企業の経営者を、数字の面からお手伝いします。
             </p>
             <div className="mt-6 text-sm text-slate-400 space-y-1">
               <p>所在地：東京都</p>

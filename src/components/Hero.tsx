@@ -54,12 +54,12 @@ export default function Hero() {
               オーナー系企業のM&A・事業承継のあとに
             </p>
             <h1 className="text-3xl md:text-[2.75rem] font-bold text-navy leading-tight mb-5">
-              会社を買ったあと、<br />
-              数字と組織の立ち上げを<br />
-              一緒にやります。
+              投資先3社に常駐し、<br />
+              買収後の立ち上げを<br />
+              経験しました。
             </h1>
             <p className="text-base md:text-lg text-slate-700 leading-relaxed mb-8">
-              投資する側として買収を検討し、投資先に常駐して経営統合（PMI）を立ち上げてきた公認会計士です。会計の立ち上げ、管理会計・資金繰りの仕組みを作り、社員の方が自分で回せる状態にしてお渡しします。M&Aに関係なく、管理会計・資金繰り・社外CFOのご相談もお受けします。
+              投資した側の立場で、買収後の統合（PMI）の最初の立ち上げに携わってきた公認会計士・税理士です。今は外部の専門家として、会計の立ち上げと、管理会計・資金繰りの仕組みづくりをお手伝いします。M&Aに関係なく、管理会計・資金繰り・社外CFOのご相談もお受けします。
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
