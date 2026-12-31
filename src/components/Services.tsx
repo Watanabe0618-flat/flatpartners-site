@@ -89,6 +89,11 @@ export default function Services({ onDashboardInquire }: ServicesProps) {
           </p>
         </div>
 
+        <a href="#dashboard-example" className="svc-visual">
+          <img src={dashboardExample} width={1400} height={823} loading="lazy" alt="経営ダッシュボードの見本" />
+          <span>作れるものの例：社長が見る数字の画面（架空の会社の数字）</span>
+        </a>
+
         <div className="border-t border-slate-200">
           {SERVICES.map((s) => (
             <Fold
