@@ -7,14 +7,12 @@ import Story from './components/Story';
 import MoneyFlow from './components/MoneyFlow';
 import Services from './components/Services';
 import Strengths from './components/Strengths';
-import Cases from './components/Cases';
 import NoteArticles from './components/NoteArticles';
 import Flow from './components/Flow';
 import Pricing from './components/Pricing';
 import Knowledge from './components/Knowledge';
 import FinancialInstitutions from './components/FinancialInstitutions';
 import InvestorDD from './components/InvestorDD';
-import MVV from './components/MVV';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -22,6 +20,15 @@ import FloatingCTA from './components/FloatingCTA';
 import LineFloatingButton from './components/LineFloatingButton';
 import LegalModal from './components/LegalModal';
 import { ChevronUp } from 'lucide-react';
+
+/** id の要素と、それを包む開閉欄（details）をすべて開く */
+function openFoldsFor(id: string) {
+  let el: Element | null = document.getElementById(id);
+  while (el) {
+    if (el instanceof HTMLDetailsElement) el.open = true;
+    el = el.parentElement;
+  }
+}
 
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -38,8 +45,19 @@ function App() {
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (!id) return;
+    openFoldsFor(id);
     const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 100);
     return () => window.clearTimeout(t);
+  }, []);
+
+  // ページ内リンクの行き先が畳まれていたら、移動の前に開く
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      const href = (e.target as HTMLElement | null)?.closest('a')?.getAttribute('href');
+      if (href?.startsWith('#') && href.length > 1) openFoldsFor(decodeURIComponent(href.slice(1)));
+    };
+    document.addEventListener('click', handler);
+    return () => document.removeEventListener('click', handler);
   }, []);
 
   // GA4計測：data-ga-event 属性を持つ要素のクリックを dataLayer / gtag へ送信
@@ -111,22 +129,24 @@ function App() {
 
       <main>
         <Hero />
-        <News />
         <Concerns />
         <MoneyFlow />
         <Services onDashboardInquire={handleDashboardInquire} />
         <Strengths />
         <Story />
-        <Cases />
         <About />
-        <MVV />
         <NoteArticles />
+        <News />
         <Knowledge />
         <Flow />
         <Pricing />
         <Contact presetCategory={presetCategory} />
-        <FinancialInstitutions onInquire={handleFinanceInquire} />
-        <InvestorDD onInquire={handleInvestorInquire} />
+        <section className="pb-16 md:pb-20 bg-white">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200">
+            <FinancialInstitutions onInquire={handleFinanceInquire} />
+            <InvestorDD onInquire={handleInvestorInquire} />
+          </div>
+        </section>
       </main>
 
       <Footer

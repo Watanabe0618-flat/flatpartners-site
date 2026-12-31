@@ -9,19 +9,18 @@ const STEPS = [
 
 export default function Flow() {
   return (
-    <section id="flow" className="py-20 md:py-24 bg-slate-50">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="flow" className="py-16 md:py-20 bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">ご相談の流れ</h2>
-          <div className="w-16 h-1 bg-accent mx-auto" />
         </div>
-        <ol className="space-y-5">
+        <ol className="grid gap-5 md:grid-cols-4 md:gap-8">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="flex items-start gap-4">
-              <span className="w-10 h-10 rounded-full bg-accent text-white font-bold flex items-center justify-center shrink-0">{i + 1}</span>
+            <li key={s.title} className="flex md:block items-start gap-4">
+              <span className="w-9 h-9 rounded-full bg-navy text-white font-bold flex items-center justify-center shrink-0">{i + 1}</span>
               <div>
-                <h3 className="text-base md:text-lg font-bold text-navy mt-1.5">{s.title}</h3>
-                <p className="text-sm md:text-base text-slate-700">{s.body}</p>
+                <h3 className="text-base font-bold text-navy mt-1 md:mt-3">{s.title}</h3>
+                <p className="text-sm text-slate-700 mt-1">{s.body}</p>
               </div>
             </li>
           ))}

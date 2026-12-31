@@ -83,13 +83,12 @@ export default function Contact({ presetCategory }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-24 bg-slate-50">
+    <section id="contact" className="py-16 md:py-20 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">
             まずは30分、無料で壁打ちしませんか？
           </h2>
-          <div className="w-16 h-1 bg-accent mx-auto mb-6" />
           <p className="text-base md:text-lg text-slate-700">
             セールスではありません。「こんなことを相談してもいいのかな？」という内容でも大丈夫です。
           </p>
@@ -98,7 +97,7 @@ export default function Contact({ presetCategory }: ContactProps) {
         {/* お問い合わせフォーム（主役）／ LINE・電話（補助） */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           {/* LINE相談・電話（補助） */}
-          <div className="bg-navy text-white rounded-3xl shadow-xl p-8 lg:p-10 flex flex-col order-2 lg:col-span-1">
+          <div className="bg-navy text-white rounded-2xl p-8 lg:p-10 flex flex-col order-2 lg:col-span-1">
             <h3 className="text-xl font-bold mb-6">LINEで相談する</h3>
 
             <div className="flex items-center gap-6 mb-8">
@@ -154,7 +153,7 @@ export default function Contact({ presetCategory }: ContactProps) {
           </div>
 
           {/* お問い合わせフォーム（主役・大きく） */}
-          <div className="bg-white rounded-3xl shadow-xl p-8 lg:p-10 border border-slate-200 order-1 lg:col-span-2">
+          <div className="bg-white rounded-2xl p-8 lg:p-10 border border-slate-200 order-1 lg:col-span-2">
             <AnimatePresence mode="wait">
               {status === 'success' ? (
                 <motion.div
