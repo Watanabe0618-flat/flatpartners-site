@@ -68,7 +68,7 @@ export default function Story() {
         <div className="max-w-4xl mx-auto text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-navy leading-snug mb-6">
             投資した側の当事者として、<br className="md:hidden" />
-            買収から売却まで経験しました
+            M&Aの全工程を現場で完遂しました
           </h2>
         </div>
 
@@ -102,7 +102,7 @@ export default function Story() {
             ))}
             <Fold label="ma_process" title="買収の検討から売却まで、担当した4つの工程">
               <p className="text-base text-slate-700 leading-relaxed">
-            オリックスの事業投資部門を経て、投資先企業に監査役・取締役として常駐。中でも老舗サービス企業には取締役として7年間常駐し、経営管理体制の構築、同業他社の追加買収（ロールアップ）の主導、そして投資ファンドへの全株式売却（会社の出口）までを、投資した側の当事者として経験しました。
+            オリックスの事業投資部門を経て、投資先企業に監査役・取締役として常駐。中でも老舗サービス企業には取締役として7年間常駐し、経営管理体制の構築、同業他社の追加買収（ロールアップ）の主導、そして投資ファンドへの全株式売却（会社の出口）までを、投資した側の当事者として完遂しました。
           </p>
               <ol className="mt-5 space-y-4">
                 {PROCESS.map((p, i) => (

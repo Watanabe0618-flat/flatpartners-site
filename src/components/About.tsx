@@ -79,7 +79,7 @@ export default function About() {
             <Fold label="career" title="略歴・実績">
             <div>
               <p className="text-sm font-medium text-slate-600 mb-6 bg-slate-100 p-3 rounded">
-                M&Aの投資実務、現場に常駐して手を動かす買収後の経営統合（PMI）、そして会社の売却（出口）までを、投資した側の立場で経験しました。
+                M&Aの投資実務、現場に常駐して手を動かす買収後の経営統合（PMI）、そして会社の売却（出口）までの全工程を、投資した側の当事者として完遂しました。
               </p>
               
               <div className="mb-6 pb-6 border-b border-slate-100">
