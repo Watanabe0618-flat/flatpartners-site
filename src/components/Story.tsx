@@ -10,7 +10,7 @@ const PROCESS = [
   {
     no: '02',
     title: '買収後の経営統合',
-    body: '監査役・取締役として現場に常駐。会議やルールづくり、改善の仕組みづくり、財務・管理会計の立ち上げなど、管理体制を一から構築。',
+    body: '投資した側の監査役・取締役として現場に常駐。会議やルールづくり、改善の仕組みづくり、財務・管理会計の立ち上げなど、管理体制づくりに携わりました。',
   },
   {
     no: '03',
@@ -67,7 +67,7 @@ export default function Story() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-navy leading-snug mb-6">
-            評論家ではなく、当事者。<br className="md:hidden" />
+            投資した側の当事者として、<br className="md:hidden" />
             M&Aの全工程を現場で完遂しました
           </h2>
         </div>
@@ -102,7 +102,7 @@ export default function Story() {
             ))}
             <Fold label="ma_process" title="買収の検討から売却まで、担当した4つの工程">
               <p className="text-base text-slate-700 leading-relaxed">
-            オリックスの事業投資部門を経て、投資先企業に監査役・取締役として常駐。中でも老舗サービス企業には取締役として7年間常駐し、経営管理体制の構築、同業他社の追加買収（ロールアップ）の主導、そして投資ファンドへの全株式売却（会社の出口）までを、助言者ではなく「当事者」としてやり切りました。
+            オリックスの事業投資部門を経て、投資先企業に監査役・取締役として常駐。中でも老舗サービス企業には取締役として7年間常駐し、経営管理体制の構築、同業他社の追加買収（ロールアップ）の主導、そして投資ファンドへの全株式売却（会社の出口）までを、投資した側の当事者として完遂しました。
           </p>
               <ol className="mt-5 space-y-4">
                 {PROCESS.map((p, i) => (

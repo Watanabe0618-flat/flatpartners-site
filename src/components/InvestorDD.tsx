@@ -37,7 +37,7 @@ export default function InvestorDD({ onInquire }: Props) {
           </ul>
           <p className="mt-6 font-bold text-navy">評論家のレポートで終わらせません。</p>
           <p className="mt-3 text-sm md:text-base text-slate-700 leading-relaxed">
-            投資モデルの作成・DD・SPA交渉から、取締役としての常駐によるPMI、そしてEXITまでを当事者としてやり切った経験があります。だからこそ、DDで検出したレッドフラッグが「買収後に実際にどう効いてくるか」まで見据えて指摘いたします。投資判断と買収後の実行に直結するご報告をお約束します。
+            投資モデルの作成・DD・SPA交渉から、取締役としての常駐によるPMI、そしてEXITまでを当事者としてやり切った経験があります。だからこそ、DDで検出したレッドフラッグが「買収後に実際にどう効いてくるか」まで見据えて指摘いたします。投資判断と、買収後の実務に役立つご報告を心がけます。
           </p>
           <p className="mt-4 text-xs md:text-sm text-slate-500">
             対象：PEファンド／事業会社の経営企画・M&A担当／M&A仲介・FA
