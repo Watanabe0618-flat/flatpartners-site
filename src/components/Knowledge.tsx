@@ -1,5 +1,6 @@
 import React from 'react';
 import { FileText } from 'lucide-react';
+import Fold from './Fold';
 
 type ResourceLink = { label: string; url: string };
 
@@ -91,106 +92,40 @@ const STEPS: {
   },
 ];
 
-function StepBadge({ step, mood, subtitle }: { step: number; mood: string; subtitle: string }) {
-  return (
-    <div className="flex items-center gap-4 mb-6">
-      <div className="w-12 h-12 rounded-full flex items-center justify-center bg-navy text-white font-bold text-lg shrink-0 shadow-lg shadow-navy/30">
-        {step}
-      </div>
-      <div>
-        <p className="text-navy font-bold text-sm tracking-wider">STEP {step}</p>
-        <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-tight">
-          {mood}
-          <span className="block md:inline text-sm md:text-base font-normal text-slate-500 md:ml-2 mt-1 md:mt-0">
-            ——{subtitle}
-          </span>
-        </h3>
-      </div>
-    </div>
-  );
-}
-
-function ResourceCard({ title, description, links }: { title: string; description: string; links: ResourceLink[] }) {
-  const single = links.length === 1;
-  return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden">
-      {/* ストックフォトは撤去し、アイコン＋図解風のヘッダーに置き換え */}
-      <div className="bg-navy/5 border-b border-slate-100 p-6 flex items-center gap-3">
-        <div className="w-12 h-12 rounded-lg bg-white shadow-sm flex items-center justify-center shrink-0">
-          <FileText className="w-6 h-6 text-navy" />
-        </div>
-        <span className="text-xs font-bold text-navy/70 tracking-wider">無料公開資料</span>
-      </div>
-
-      <div className="p-6 flex flex-col flex-grow">
-        <h4 className="text-lg font-bold text-slate-800 mb-3 leading-snug">{title}</h4>
-        <p className="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">{description}</p>
-
-        <div className="mt-auto space-y-3">
-          {links.map((link) => (
-            <a
-              key={link.url}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-ga-event="pdf_view"
-              data-ga-label={link.label}
-              className="flex items-center justify-between w-full bg-navy hover:bg-navy-dark text-white px-4 py-3 rounded-lg text-sm font-semibold transition-all min-h-[44px]"
-            >
-              <span className="flex items-center gap-2">
-                <FileText className="w-4 h-4" />
-                {single ? '資料を読む（PDF）' : `${link.label}（PDF）`}
-              </span>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </a>
-          ))}
-
-          {/* 資料から相談への導線 */}
-          <a
-            href="#contact"
-            data-ga-event="consult_click"
-            className="block text-xs text-slate-500 hover:text-navy transition-colors pt-1"
-          >
-            読んだ内容を御社の数字で実践するなら → <span className="font-bold text-navy">30分無料の壁打ち相談</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Knowledge() {
   return (
-    <section id="knowledge" className="py-20 md:py-24 bg-slate-50">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="text-center mb-12">
+    <section id="knowledge" className="py-16 md:py-20 bg-slate-50">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">分野別豆知識</h2>
-          <div className="w-16 h-1 bg-accent mx-auto mb-6" />
-          <p className="text-slate-600 max-w-2xl mx-auto">
-            経営に役立つ専門的な知見を、分かりやすい資料にまとめました。
-            <br />
-            すべて無料で公開しています。御社の状況に近いステップから、お読みください。
-          </p>
+          <p className="text-base text-slate-700">無料の資料です。御社の状況に近いものからお読みください。</p>
         </div>
-
-        <div className="space-y-12 md:space-y-16">
-          {STEPS.map((stepData) => (
-            <div key={stepData.step}>
-              <StepBadge step={stepData.step} mood={stepData.mood} subtitle={stepData.subtitle} />
-              <div
-                className={`grid gap-6 md:ml-16 ${
-                  stepData.cards.length === 1 ? 'grid-cols-1 max-w-2xl' : 'grid-cols-1 md:grid-cols-2'
-                }`}
-              >
-                {stepData.cards.map((card, i) => (
-                  <div key={i} className="contents">
-                    <ResourceCard title={card.title} description={card.description} links={card.links} />
+        <div className="border-t border-slate-200">
+          {STEPS.map((s) => (
+            <Fold key={s.step} label={`knowledge_${s.step}`} title={s.mood} lead={s.subtitle}>
+              <div className="space-y-6">
+                {s.cards.map((c) => (
+                  <div key={c.title}>
+                    <h4 className="font-bold text-slate-800 leading-snug">{c.title}</h4>
+                    <p className="mt-1 text-sm md:text-base text-slate-700 leading-relaxed">{c.description}</p>
+                    {c.links.map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-ga-event="pdf_view"
+                        data-ga-label={link.label}
+                        className="flex items-center gap-2 min-h-[44px] text-sm md:text-base font-bold text-navy underline underline-offset-4 hover:text-accent-dark"
+                      >
+                        <FileText className="w-4 h-4 shrink-0" />
+                        {link.label}（PDF）
+                      </a>
+                    ))}
                   </div>
                 ))}
               </div>
-            </div>
+            </Fold>
           ))}
         </div>
       </div>

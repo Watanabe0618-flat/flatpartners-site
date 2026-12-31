@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Fold from './Fold';
 import { ANIM_SECONDS, SCENES, drawScene } from '../moneyFlow';
 
 /*
@@ -41,14 +42,13 @@ export default function MoneyFlow() {
   };
 
   return (
-    <section id="money-flow" className="py-16 md:py-24 bg-white">
+    <section id="money-flow" className="py-16 md:py-20 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8 md:mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">
             <span className="inline-block">利益は出ているのに、</span>
             <span className="inline-block">なぜお金が残らないのか</span>
           </h2>
-          <div className="w-16 h-1 bg-accent mx-auto mb-6" />
           <p className="text-base md:text-lg text-slate-700"><span className="inline-block">PL、CF、BSを見比べると、</span><span className="inline-block">お金の行き先が分かります。</span></p>
         </div>
 
@@ -121,16 +121,12 @@ export default function MoneyFlow() {
           </div>
         </div>
 
-        <div className="mt-14 md:mt-20 pt-12 border-t border-slate-200 grid gap-6 lg:gap-x-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center">
-          <div>
-            <h3 className="text-xl md:text-2xl font-bold text-navy leading-snug mb-3">
-              <span className="inline-block">PL、BS、CFの</span>
-              <span className="inline-block">つながりを動画で見る</span>
-            </h3>
-            <p className="text-base text-slate-700 leading-relaxed">
-              同じ会社の1年を使って、PL、BS、CFがどこでつながっているかをまとめました。約1分、音声はありません。
-            </p>
-          </div>
+        <div className="mt-10 border-t border-slate-200 max-w-4xl mx-auto">
+          <Fold
+            label="money_flow_video"
+            title="PL、BS、CFのつながりを動画で見る"
+            lead="同じ会社の1年を使った、約1分の動画です。音声はありません。"
+          >
           <video
             controls
             playsInline
@@ -143,6 +139,7 @@ export default function MoneyFlow() {
             aria-label="PLの利益がBSの純資産に加わり、CFの期末の預金がBSの預金と一致することを示す約1分の動画"
             className="block w-full h-auto max-w-[440px] mx-auto rounded-xl border border-slate-200"
           />
+          </Fold>
         </div>
       </div>
     </section>

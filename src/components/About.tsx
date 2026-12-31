@@ -1,10 +1,12 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import Fold from './Fold';
+import MVV from './MVV';
 import portrait from '../assets/portrait.jpg';
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-slate-50/60 backdrop-blur-xl">
+    <section id="about" className="py-16 md:py-20 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <motion.div 
@@ -13,11 +15,9 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-sm font-bold text-navy tracking-wider uppercase mb-2">Profile</h2>
-            <h3 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <h2 className="text-2xl md:text-3xl font-bold text-navy mb-8 text-center">
               代表者プロフィール
-            </h3>
-            <div className="w-16 h-1 bg-accent mb-8"></div>
+            </h2>
             
             <div className="mb-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
               {/* TODO: 高解像度写真に差し替え（現状131×130pxのため140pxで表示） */}
@@ -59,6 +59,8 @@ export default function About() {
               </div>
             </div>
             
+            <div className="border-t border-slate-200">
+            <Fold label="greeting" title="ごあいさつ">
             <div className="space-y-6 text-base text-slate-700 leading-relaxed">
               <p>
                 はじめまして。税務会計フラットパートナーズ代表の渡部興二と申します。
@@ -73,12 +75,9 @@ export default function About() {
                 会計やファイナンスの専門用語は難解ですが、本質はシンプルな言葉に言い換えられます。私は専門用語の壁を可能な限り取り払い、経営者様が確信を持って意思決定できるよう、常に「フラット（対等）」な目線で向き合います。共に新しい光を見出し、企業の未来を共創するパートナーとして、全力で伴走いたします。
               </p>
             </div>
-
-            <div className="mt-12 pt-8 border-t border-slate-200">
-              <h4 className="text-xl font-bold text-slate-900 mb-4 flex items-center">
-                <span className="w-2 h-6 bg-accent rounded-full mr-3"></span>
-                略歴・実績
-              </h4>
+            </Fold>
+            <Fold label="career" title="略歴・実績">
+            <div>
               <p className="text-sm font-medium text-slate-600 mb-6 bg-slate-100 p-3 rounded">
                 M&Aの投資実務、現場に常駐して手を動かす買収後の経営統合（PMI）、そして会社の売却（出口）までの全工程を、当事者として完遂した実績を有します。
               </p>
@@ -125,6 +124,11 @@ export default function About() {
                   </span>
                 </li>
               </ul>
+            </div>
+            </Fold>
+            <Fold id="mvv" label="mvv" title="ミッション・ビジョン・バリュー" lead="専門用語の壁をなくし、経営と「フラット」に向き合う。">
+              <MVV />
+            </Fold>
             </div>
           </motion.div>
         </div>

@@ -67,7 +67,7 @@ export default function Hero() {
               <a
                 href="#contact"
                 data-ga-event="consult_click"
-                className="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white font-bold text-base md:text-lg py-4 px-8 rounded-full shadow-lg shadow-navy/25 transition-colors min-h-[52px]"
+                className="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white font-bold text-base py-4 px-6 rounded-full whitespace-nowrap shadow-lg shadow-navy/25 transition-colors min-h-[52px]"
               >
                 30分無料の壁打ち相談を申し込む
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -81,7 +81,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-ga-event="line_click"
-                className="inline-flex items-center justify-center gap-2 border-2 border-[#06C755] text-[#06C755] hover:bg-[#06C755] hover:text-white font-bold py-3 px-6 rounded-full transition-colors min-h-[48px]"
+                className="inline-flex items-center justify-center gap-2 border-2 border-[#06C755] text-[#06C755] hover:bg-[#06C755] hover:text-white font-bold py-3 px-5 rounded-full whitespace-nowrap transition-colors min-h-[48px]"
               >
                 LINEで気軽に相談する
               </a>

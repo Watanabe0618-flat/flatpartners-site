@@ -17,7 +17,7 @@ const POINTS = [
 
 export default function Strengths() {
   return (
-    <section id="strengths" className="py-20 md:py-24 bg-navy text-white">
+    <section id="strengths" className="py-16 md:py-20 bg-navy text-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl md:text-3xl font-bold mb-4">数字だけでなく、人と組織の間に入れます</h2>
         <p className="text-white/80 mb-8">オリックスでは投資した側の人間が投資先に常駐する文化があり、3社で統合の現場に立ってきました。</p>

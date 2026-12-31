@@ -1,6 +1,9 @@
 import React from 'react';
 import { DASHBOARD_NOTE_URL, DASHBOARD_NOTE_TITLE } from '../noteLinks';
 
+/* HPに出すのは先頭から3件まで。記事を足しても欄は伸びない（残りはnoteの一覧へ）。 */
+const MAX_ARTICLES = 3;
+
 /* noteの記事紹介。URLには計測用のutmを付けない（HP→noteは外部リンク）。 */
 const ARTICLES = [
   { tag: 'はじめての方へ', title: 'はじめての方へ。M&Aは、買ってからが本番です。', href: 'https://note.com/flatpartners/n/ncfe9d347219a' },
@@ -15,15 +18,14 @@ const ARTICLES = [
 
 export default function NoteArticles() {
   return (
-    <section id="note" className="py-20 md:py-24 bg-white">
+    <section id="note" className="py-16 md:py-20 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-4">現場の話は、noteに書いています</h2>
-          <div className="w-16 h-1 bg-accent mx-auto mb-6" />
           <p className="text-base text-slate-700">投資から統合、売却までの実話です。</p>
         </div>
-        <div className="space-y-3">
-          {ARTICLES.map((a) => (
+        <div className="border-t border-slate-200">
+          {ARTICLES.slice(0, MAX_ARTICLES).map((a) => (
             <a
               key={a.href}
               href={a.href}
@@ -31,10 +33,10 @@ export default function NoteArticles() {
               rel="noopener noreferrer"
               data-ga-event="note_click"
               data-ga-label={a.title}
-              className="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 hover:border-navy/30 hover:shadow-sm transition"
+              className="flex items-center gap-4 border-b border-slate-200 py-4 hover:bg-slate-50 transition-colors"
             >
               <div className="flex-1">
-                <p className="text-xs font-bold text-accent-dark">{a.tag}</p>
+                <p className="text-xs md:text-sm text-slate-500">{a.tag}</p>
                 <p className="text-sm md:text-base font-bold text-navy leading-snug mt-0.5">{a.title}</p>
               </div>
               <svg className="w-4 h-4 text-navy shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -44,7 +46,7 @@ export default function NoteArticles() {
           ))}
         </div>
         <div className="text-center mt-6">
-          <a href="https://note.com/flatpartners" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-navy hover:text-accent-dark">
+          <a href="https://note.com/flatpartners" target="_blank" rel="noopener noreferrer" data-ga-event="note_click" data-ga-label="note_all" className="text-sm font-bold text-navy hover:text-accent-dark">
             noteの記事をすべて見る →
           </a>
         </div>
