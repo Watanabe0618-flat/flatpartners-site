@@ -1,0 +1,55 @@
+/*
+  色のルール
+  ・背景は生成り、文字と図は紺。
+  ・だいだい（--cta）は、相談の申込みボタンだけに使う。ほかの部品には使わない。
+*/
+:root {
+  --cta: #B4500F;
+  --cta-dark: #8F3E0A;
+  --cream: #FBEBD9;
+  --cream-light: #FDF5EB;
+}
+
+/* 相談の申込みボタン */
+[data-ga-event="consult_click"].bg-navy,
+#contact button[type="submit"] { background: var(--cta); box-shadow: none; }
+[data-ga-event="consult_click"].bg-navy:hover,
+#contact button[type="submit"]:hover { background: var(--cta-dark); }
+
+/* 最初の画面 */
+#home { background: var(--cream); }
+#home > div:first-child { display: none; }
+#home .rounded-full.ring-4 { width: 200px; height: 200px; box-shadow: none; }
+#home .bg-navy\/5 { background: #fff; border-color: #fff; }
+#home p.text-accent-dark { color: var(--color-navy); }
+#home p.text-slate-500 { color: #5b5348; }
+#home a[data-ga-event="line_click"] { background: #fff; }
+#home a[data-ga-event="line_click"]:hover { background: #06C755; }
+@media (min-width: 768px) {
+  #home .rounded-full.ring-4 { width: 320px; height: 320px; }
+}
+
+/* 欄ごとの背景 */
+#concerns { background: #fff; }
+#concerns a { background: var(--cream-light); border-color: var(--cream-light); }
+#concerns a:hover { border-color: var(--color-navy); }
+#concerns p.text-slate-500 { color: #6b5f51; }
+#money-flow, #knowledge { background: var(--cream-light); }
+#about, #pricing { background: var(--cream); }
+#pricing .bg-white { border-color: #fff; }
+#pricing span.bg-accent { background: #fff; }
+#story .border-y { background: var(--cream-light); border: 0; border-radius: 18px; padding: 32px 16px; }
+#flow li > span { background: var(--color-navy); }
+#about blockquote { border-left: 0; border-radius: 10px; background: #fff; padding: 12px 18px; }
+#about a.rounded-full { background: #fff; }
+
+/* 開閉の印 */
+summary > svg { box-sizing: content-box; padding: 7px; border-radius: 99px; background: var(--cream); }
+#about summary > svg, #knowledge summary > svg { background: #fff; }
+#about details, #about .border-t, #knowledge details, #knowledge .border-t { border-color: #ecd5bb; }
+
+/* 申込みの欄：紺の地に白いフォームを置いて目立たせる */
+#contact { background: var(--color-navy); }
+#contact .text-center h2, #contact .text-center p { color: #fff; }
+#contact .bg-navy.rounded-2xl { background: #2f3a7d; }
+#contact + section { padding-top: 32px; }
